@@ -3,418 +3,530 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Kowsalya-Portfolio</title>
-  <link rel="icon" href="{% static 'portfolio/images/port3.png' %}" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-  <link rel="stylesheet" href="{% static 'portfolio/css/portfoliome.css' %}">
-</head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ profile.name }} — {{ profile.role }}</title>
+  <meta name="description" content="{{ profile.hero_summary }}" />
+  <link rel="icon" href="{% static 'portfolio/images/port3.png' %}" type="image/png" />
 
+  <!-- Editorial Typography: Fraunces + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="{% static 'portfolio/css/editorial.css' %}?v=6" />
+</head>
 <body>
-  <!-- Hero Section - Homepage -->
-  <section class="hero">
-    <nav id="navbar">
-      <h2 class="logo"><a href="#">Kowsalya<span>.</span></a></h2>
-      <ul>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark">
+        <span>{{ profile.name }}<span class="brand-dot">.</span></span>
+        <span class="brand-tag">Portfolio</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
         <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#Project">Work</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-    </nav>
 
-    <div class="hero-content">
-      <div class="hero-text">
-        <h3 class="greeting">Hello, I'm</h3>
-        <h1 class="name glow-text">Kowsalya S</h1>
-        <h2 class="title">Web Developer</h2>
-        <p class="tagline">Crafting beautiful, responsive digital experiences that drive results</p>
-        <div class="hero-cta">
-          <a href="#contact" class="btn btn-primary">Hire Me</a>
-          <a href="#Project" class="btn btn-secondary">View Work</a>
-           <a href="{% static 'portfolio/docs/Kowsalya_Resume.pdf' %}" 
-           class="btn btn-download" 
-           download>
-           Download CV
+      <div class="nav-actions">
+        <a href="{% static 'portfolio/docs/Kowsalya_Resume.pdf' %}" class="btn-nav-cv" download>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Resume CV
         </a>
-        </div>
-      </div>
-
-      <div class="hero-image">
-        <div class="image-wrapper">
-          <img src="{% static 'portfolio/images/kowsis.jpeg' %}" alt="Kowsalya - Professional Web Developer" class="glow-img">
-        </div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+  </header>
 
-    <div class="scroll-indicator">
-      <span>Scroll Down</span>
-      <div class="arrow"></div>
-    </div>
-  </section>
+  <!-- Mobile Drawer -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#about">About &amp; Timeline</a>
+    <a href="#projects">Selected Projects</a>
+    <a href="#skills">Technical Stack</a>
+    <a href="#contact">Contact</a>
+    <a href="{% static 'portfolio/docs/Kowsalya_Resume.pdf' %}" download>Download Resume (PDF)</a>
+  </nav>
 
-<!-- about section -->
- <section id="about" class="about-section">
-        <div class="containerabout">
-            <div class="about-content">
-                <!-- Header -->
-                <div class="about-header">
-                    <h1>About Me</h1>
-                    <p class="subtitle">Passionate Developer | Problem Solver | Team Player</p>
-                </div>
-
-                <!-- Skills Highlight -->
-                <div class="skills-highlight">
-                    <div class="skill-card">
-                        <div class="skill-icon"><i class='bx bx-code-alt'></i></div>
-                        <h3>Clean Code</h3>
-                        <p>Semantic, maintainable code following best practices and industry standards</p>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon"><i class='bx bx-devices'></i></div>
-                        <h3>Responsive Design</h3>
-                        <p>Pixel-perfect across all devices and screen sizes with optimal performance</p>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon"><i class='bx bx-rocket'></i></div>
-                        <h3>Fast Delivery</h3>
-                        <p>Agile development approach ensuring timely project completion</p>
-                    </div>
-                </div>
-
-                <!-- Main Content -->
-                <div class="main-content">
-                    <!-- About Text -->
-                    <div class="about-text">
-                        <p class="intro">With a passion for creating intuitive user experiences, I specialize in building modern web applications that are both visually stunning and highly functional. My approach combines technical expertise with an eye for design, ensuring every project delivers measurable business value and exceptional user satisfaction.</p>
-                    </div>
-
-                    <!-- Value Proposition -->
-                    <div class="value-proposition">
-                        <h2>What I Bring to Your Team</h2>
-                        <p>I don't just write code – I solve business problems. My focus is on delivering scalable solutions that drive growth, improve efficiency, and create lasting value for both users and stakeholders.</p>
-                    </div>
-
-                    <!-- Stats Section -->
-                    <div class="stats-section">
-                        <div class="stat-item">
-                            <span class="stat-number">20+</span>
-                            <span class="stat-label">Projects Completed</span>
-                        </div>
-                        <!-- <div class="stat-item">
-                            <span class="stat-number">3+</span>
-                            <span class="stat-label">Years Experience</span>
-                        </div> -->
-                        <div class="stat-item">
-                            <span class="stat-number">100%</span>
-                            <span class="stat-label">Client Satisfaction</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">24/7</span>
-                            <span class="stat-label">Availability</span>
-                        </div>
-                    </div>
-
-                    <!-- Traits Grid -->
-                    <div class="traits-grid">
-                        <div class="trait-item">
-                            <i class='bx bx-check-circle'></i>
-                            <span>Strong analytical and problem-solving abilities</span>
-                        </div>
-                        <div class="trait-item">
-                            <i class='bx bx-check-circle'></i>
-                            <span>Meticulous attention to detail and quality</span>
-                        </div>
-                        <div class="trait-item">
-                            <i class='bx bx-check-circle'></i>
-                            <span>Excellent communication and collaboration</span>
-                        </div>
-                        <div class="trait-item">
-                            <i class='bx bx-check-circle'></i>
-                            <span>Passionate continuous learner and innovator</span>
-                        </div>
-                        <div class="trait-item">
-                            <i class='bx bx-check-circle'></i>
-                            <span>Proven track record of meeting deadlines</span>
-                        </div>
-                        <div class="trait-item">
-                            <i class='bx bx-check-circle'></i>
-                            <span>Adaptable to new technologies and frameworks</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- HR Appeal Section -->
-                <div class="hr-appeal">
-                    <h2>Why Companies Choose Me</h2>
-                    <div class="appeal-points">
-                        <div class="appeal-point">
-                            <i class='bx bx-trending-up'></i>
-                            <h3>ROI-Focused</h3>
-                            <p>Every line of code I write is designed to maximize business value and drive measurable results for your organization.</p>
-                        </div>
-                        <div class="appeal-point">
-                            <i class='bx bx-group'></i>
-                            <h3>Team Player</h3>
-                            <p>I thrive in collaborative environments, mentoring junior developers and contributing to a positive team culture.</p>
-                        </div>
-                        <div class="appeal-point">
-                            <i class='bx bx-time-five'></i>
-                            <h3>Reliable Delivery</h3>
-                            <p>Consistent track record of delivering high-quality projects on time and within budget constraints.</p>
-                        </div>
-                        <div class="appeal-point">
-                            <i class='bx bx-bulb'></i>
-                            <h3>Innovation Mindset</h3>
-                            <p>I bring fresh perspectives and cutting-edge solutions to optimize processes and user experiences.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CTA Section -->
-                <div class="cta-section">
-                    <a href="#contact" class="cta-button">
-                        Let's Build Something Amazing Together
-                        <i class='bx bx-right-arrow-alt' style="margin-left: 10px;"></i>
-                    </a>
-                </div>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-container">
+        <div class="hero-grid">
+          <div class="hero-intro">
+            <div class="status-pill hero-stagger">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>{{ profile.availability }}</span>
             </div>
+
+            <p class="hero-eyebrow hero-stagger">
+              <span class="role-rotator" id="role-rotator">
+                <span class="is-active">Python Full Stack &amp; AI Developer</span>
+                <span>Django &amp; React Systems Engineer</span>
+                <span>E-Commerce &amp; Payment Integrator</span>
+              </span>
+              <span class="eyebrow-sep">·</span>
+              <span>{{ profile.location }}</span>
+            </p>
+
+            <h1 class="hero-title hero-stagger">
+              {{ profile.hero_headline_prefix }}
+              <em>{{ profile.hero_headline_italic }}</em>
+              {{ profile.hero_headline_suffix }}
+            </h1>
+
+            <p class="hero-summary hero-stagger">{{ profile.hero_summary }}</p>
+
+            <div class="hero-cta hero-stagger">
+              <a href="#projects" class="btn btn-primary btn-shine">
+                Explore 2025–2026 Work
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="#contact" class="btn btn-secondary">Start a Conversation</a>
+              <a href="{% static 'portfolio/docs/Kowsalya_Resume.pdf' %}" class="btn btn-ghost" download>
+                Download CV ↓
+              </a>
+            </div>
+
+            <div class="hero-meta-row hero-stagger">
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Primary Stack</span>
+                <span class="hero-meta-value">Python · Django · React · SQL</span>
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Education</span>
+                <span class="hero-meta-value">B.E. CSE · Anna University</span>
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Recent Focus</span>
+                <span class="hero-meta-value">Commerce, Dashboards &amp; Gemini AI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-portrait-col hero-stagger">
+            <div class="portrait-card tilt-card" data-tilt>
+              <div class="portrait-frame">
+                <img src="{% static 'portfolio/images/kowsalya_profile.jpg' %}" alt="Portrait of {{ profile.name }}, {{ profile.role }}" />
+              </div>
+              <div class="portrait-caption">
+                <span class="portrait-name">{{ profile.name }}</span>
+                <span class="portrait-loc">{{ profile.experience_years }} · India</span>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <div class="highlights-strip reveal">
+          {% for item in highlights %}
+          <div class="highlight-cell">
+            <p class="highlight-label">{{ item.label }}</p>
+            <p class="highlight-value" data-count-text="{{ item.value }}">{{ item.value }}</p>
+            <p class="highlight-detail">{{ item.detail }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
     </section>
 
-
-
-
-  <!-- Skills -->
-  <div id="skills">
-    <h2 class="skillset1">My Skills</h2>
-    <section class="skill-section">
-      <div class="skills-left">
-        <div class="skill"><div class="skill-name">HTML <span>85%</span></div><div class="progress-bar"><div class="progress" style="width: 85%;"></div></div></div>
-        <div class="skill"><div class="skill-name">CSS <span>75%</span></div><div class="progress-bar"><div class="progress" style="width: 75%;"></div></div></div>
-        <div class="skill"><div class="skill-name">JavaScript <span>45%</span></div><div class="progress-bar"><div class="progress" style="width: 45%;"></div></div></div>
-        <div class="skill"><div class="skill-name">Bootstrap <span>50%</span></div><div class="progress-bar"><div class="progress" style="width: 50%;"></div></div></div>
-        <div class="skill"><div class="skill-name">VS Code <span>75%</span></div><div class="progress-bar"><div class="progress" style="width: 75%;"></div></div></div>
-        <div class="skill"><div class="skill-name">GitHub <span>50%</span></div><div class="progress-bar"><div class="progress" style="width: 50%;"></div></div></div>
-        <div class="skill"><div class="skill-name">Figma <span>40%</span></div><div class="progress-bar"><div class="progress" style="width: 40%;"></div></div></div>
+    <!-- Kinetic Tech Marquee -->
+    <div class="tech-marquee" aria-label="Core technologies">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Python</span><i>◆</i>
+          <span>Django &amp; DRF</span><i>◆</i>
+          <span>React.js</span><i>◆</i>
+          <span>PostgreSQL</span><i>◆</i>
+          <span>Gemini AI Agents</span><i>◆</i>
+          <span>PhonePe Payments</span><i>◆</i>
+          <span>Docker &amp; CI/CD</span><i>◆</i>
+          <span>Scikit-learn</span><i>◆</i>
+          <span>Figma to React</span><i>◆</i>
+          <span>xhtml2pdf</span><i>◆</i>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Python</span><i>◆</i>
+          <span>Django &amp; DRF</span><i>◆</i>
+          <span>React.js</span><i>◆</i>
+          <span>PostgreSQL</span><i>◆</i>
+          <span>Gemini AI Agents</span><i>◆</i>
+          <span>PhonePe Payments</span><i>◆</i>
+          <span>Docker &amp; CI/CD</span><i>◆</i>
+          <span>Scikit-learn</span><i>◆</i>
+          <span>Figma to React</span><i>◆</i>
+          <span>xhtml2pdf</span><i>◆</i>
+        </div>
       </div>
-      <div class="skills-right">
-        <img src="{% static 'portfolio/images/vetriabout.png' %}" alt="Web Development Skills Illustration">
+    </div>
+
+    <!-- About & Experience Timeline -->
+    <section id="about" class="section section--alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">01 · Background &amp; Current Status</span>
+            <h2 class="section-title">Engineering with <em>clarity</em> and accountability.</h2>
+          </div>
+          <p class="section-note">
+            From computer science foundations at Anna University to full-stack product delivery in 2026.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-prose reveal">
+            <p class="about-lead">{{ profile.about_lead }}</p>
+            <p class="about-body">{{ profile.about_secondary }}</p>
+            <div class="about-links">
+              <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="chip-link">
+                GitHub · kowsalya2025 ↗
+              </a>
+              <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="chip-link">
+                LinkedIn Profile ↗
+              </a>
+              <a href="{% static 'portfolio/docs/Kowsalya_Resume.pdf' %}" download class="chip-link">
+                Resume PDF ↓
+              </a>
+            </div>
+          </div>
+
+          <div class="timeline-list reveal">
+            {% for entry in timeline %}
+            <article class="timeline-item">
+              <div class="timeline-period">{{ entry.period }}</div>
+              <div>
+                <h3 class="timeline-role">{{ entry.role }}</h3>
+                <p class="timeline-org">{{ entry.org }}</p>
+                <p class="timeline-summary">{{ entry.summary }}</p>
+                <div class="tag-row">
+                  {% for tag in entry.tags %}
+                  <span class="tag">{{ tag }}</span>
+                  {% endfor %}
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
       </div>
     </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">02 · Selected Work (2025–2026)</span>
+            <h2 class="section-title">Recent builds, <em>platforms</em> &amp; systems.</h2>
+          </div>
+          <p class="section-note">
+            Highlighting projects shipped over the past year alongside core AI/ML, cloud DevOps, and security engineering builds.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by domain">
+          <button type="button" class="filter-btn is-active" data-filter="all">All Selected ({{ featured_projects|length }})</button>
+          <button type="button" class="filter-btn" data-filter="client-2026">2026 Client &amp; App Builds</button>
+          <button type="button" class="filter-btn" data-filter="ai-data">AI &amp; Data Systems</button>
+          <button type="button" class="filter-btn" data-filter="fullstack-devops">Cloud DevOps &amp; Security</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          {% for project in featured_projects %}
+          <article class="project-card reveal tilt-card" data-tilt data-category="{{ project.category }}">
+            <div class="project-visual {% if project.image %}project-visual--photo{% endif %}">
+              <span class="project-num-badge">{{ project.num }}</span>
+              <span class="project-year-badge">{{ project.year }}</span>
+
+              {% if project.image %}
+              <img class="project-preview-img" src="{% static project.image %}" alt="{{ project.title }} interface preview" loading="lazy" />
+              {% elif project.preview_type == "ai-agent" %}
+              <div class="real-ui-window" aria-hidden="true">
+                <div class="real-ui-chrome">
+                  <div class="mock-dots"><span></span><span></span><span></span></div>
+                  <span class="real-ui-url">ai-tourism.kowsalya.dev/planner</span>
+                </div>
+                <div class="real-ui-content">
+                  <div class="real-ui-head-row">
+                    <div>
+                      <p class="real-ui-kicker">GEMINI AI TRIP ENGINE</p>
+                      <h4 class="real-ui-title">Munnar &amp; Kodaikanal · 3-Day Plan</h4>
+                    </div>
+                    <span class="real-ui-badge">AI Active</span>
+                  </div>
+                  <div class="real-ui-cards-2">
+                    <div class="real-ui-mini">
+                      <span class="real-ui-mini-tag">Day 01 · Nature</span>
+                      <p class="real-ui-mini-text">Tea Museum, Mattupetty Dam &amp; Sunset Point</p>
+                      <span class="real-ui-mini-meta">4 stops · 98% match</span>
+                    </div>
+                    <div class="real-ui-mini">
+                      <span class="real-ui-mini-tag">Day 02 · Space &amp; Sky</span>
+                      <p class="real-ui-mini-text">Kodaikanal Solar Observatory &amp; Pine Forest</p>
+                      <span class="real-ui-mini-meta">3 stops · Clear weather</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% else %}
+              <div class="real-ui-window" aria-hidden="true">
+                <div class="real-ui-chrome">
+                  <div class="mock-dots"><span></span><span></span><span></span></div>
+                  <span class="real-ui-url">recommender.api/v1/for-you</span>
+                </div>
+                <div class="real-ui-content">
+                  <div class="real-ui-head-row">
+                    <div>
+                      <p class="real-ui-kicker">SCIKIT-LEARN ENGINE · 10K+ REQ/DAY</p>
+                      <h4 class="real-ui-title">Personalized Product Matches</h4>
+                    </div>
+                    <span class="real-ui-badge">18ms Latency</span>
+                  </div>
+                  <div class="real-ui-cards-3">
+                    <div class="real-ui-mini">
+                      <span class="real-ui-mini-tag">97% Match</span>
+                      <p class="real-ui-mini-text">Smart Fitness Watch</p>
+                      <span class="real-ui-mini-meta">₹3,499</span>
+                    </div>
+                    <div class="real-ui-mini">
+                      <span class="real-ui-mini-tag">94% Match</span>
+                      <p class="real-ui-mini-text">ANC Wireless Buds</p>
+                      <span class="real-ui-mini-meta">₹2,199</span>
+                    </div>
+                    <div class="real-ui-mini">
+                      <span class="real-ui-mini-tag">91% Match</span>
+                      <p class="real-ui-mini-text">Mechanical Keypad</p>
+                      <span class="real-ui-mini-meta">₹4,290</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="project-body">
+              <p class="project-category">{{ project.category_label }}</p>
+              <h3 class="project-title">{{ project.title }}</h3>
+              <p class="project-tagline">{{ project.tagline }}</p>
+
+              <div class="tag-row">
+                {% for tech in project.stack %}
+                <span class="tag">{{ tech }}</span>
+                {% endfor %}
+              </div>
+
+              <div class="project-footer">
+                <button type="button" class="project-detail-btn" data-project-id="{{ project.id }}">
+                  Read Architecture Notes
+                  <span aria-hidden="true">→</span>
+                </button>
+                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="archive-link">
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <!-- 2025 Live Web Archive -->
+        <div class="archive-block reveal">
+          <div class="archive-header">
+            <div>
+              <span class="section-kicker">Deployed Demos</span>
+              <h3 class="archive-title">Live Web Archive (2025)</h3>
+            </div>
+            <p class="section-note">Earlier responsive storefronts, Flask apps, and client prototypes deployed live on GitHub Pages and Render.</p>
+          </div>
+
+          <div class="archive-grid">
+            {% for site in archive_projects %}
+            <article class="archive-card">
+              <div class="archive-thumb">
+                <img src="{% static site.image %}" alt="{{ site.title }} preview" loading="lazy" />
+              </div>
+              <div class="archive-body">
+                <h4>{{ site.title }}</h4>
+                <p>{{ site.description }}</p>
+                <a href="{{ site.live_url }}" target="_blank" rel="noopener noreferrer" class="archive-link">
+                  Visit Live Site ↗
+                </a>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section section--alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">03 · Technical Capabilities</span>
+            <h2 class="section-title">Tools chosen for <em>longevity</em> and speed.</h2>
+          </div>
+          <p class="section-note">
+            Focused on Python, Django, React, SQL, and practical AI tooling across backend APIs, UI craft, and cloud deployments.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          {% for group in skill_groups %}
+          <article class="skill-group-card reveal">
+            <div class="skill-group-top">
+              <h3 class="skill-group-title">{{ group.title }}</h3>
+              <span class="skill-group-index">{{ group.index }}</span>
+            </div>
+            <p class="skill-group-desc">{{ group.description }}</p>
+            <div class="skill-pills">
+              {% for skill in group.items %}
+              <span class="skill-pill">{{ skill }}</span>
+              {% endfor %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">04 · Get in Touch</span>
+            <h2 class="section-title">Let’s discuss your next <em>product</em> or role.</h2>
+          </div>
+          <p class="section-note">
+            Open to full-time Python/Django/React opportunities and select freelance web or AI builds.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <form id="contact-form" class="form-grid" data-submit-url="{% url 'contact_submit' %}">
+              {% csrf_token %}
+              <div class="field-group">
+                <label for="from_name">Your Name</label>
+                <input id="from_name" type="text" name="from_name" placeholder="e.g., Priya Nair" required />
+              </div>
+
+              <div class="field-group">
+                <label for="reply_to">Email Address</label>
+                <input id="reply_to" type="email" name="reply_to" placeholder="you@company.com" required />
+              </div>
+
+              <div class="field-group">
+                <label for="message">Project or Role Details</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell me about the role, timeline, or application you want to build..." required></textarea>
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn-primary" id="submit-btn">Send Message</button>
+              </div>
+              <p id="status-message" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <aside class="contact-info-panel reveal">
+            <div class="info-block">
+              <h3>Direct Contact</h3>
+              <div class="info-row">
+                <a href="mailto:{{ profile.email }}"><strong>Email:</strong> {{ profile.email }}</a>
+                <a href="tel:{{ profile.phone|cut:' ' }}"><strong>Mobile:</strong> {{ profile.phone }}</a>
+                <a href="{{ profile.whatsapp_url }}" target="_blank" rel="noopener noreferrer"><strong>WhatsApp:</strong> Chat directly ↗</a>
+              </div>
+            </div>
+
+            <div class="info-block">
+              <h3>Location</h3>
+              <div class="info-row">
+                <p>
+                  {% for line in profile.address_lines %}
+                  {{ line }}{% if not forloop.last %}<br />{% endif %}
+                  {% endfor %}
+                </p>
+              </div>
+            </div>
+
+            <div class="info-block">
+              <h3>Profiles</h3>
+              <div class="about-links">
+                <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="chip-link">GitHub ↗</a>
+                <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="chip-link">LinkedIn ↗</a>
+                <a href="{{ profile.instagram_url }}" target="_blank" rel="noopener noreferrer" class="chip-link">Instagram ↗</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#top" class="brand-mark"><span>{{ profile.name }}<span class="brand-dot">.</span></span></a>
+        <p class="footer-copy">© 2026 {{ profile.name }}. All rights reserved.</p>
+      </div>
+
+      <div class="footer-socials">
+        <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <a href="{{ profile.instagram_url }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram" title="Instagram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="{{ profile.facebook_url }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook" title="Facebook">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Actions -->
+  <div class="floating-tools">
+    <button type="button" class="float-btn float-top" id="scroll-top-btn" aria-label="Scroll to top" title="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+    <a href="{{ profile.whatsapp_url }}" class="float-btn float-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3.2c-7.058 0-12.8 5.742-12.8 12.8 0 2.256.592 4.46 1.716 6.404L3.1 28.9l6.652-1.744A12.746 12.746 0 0 0 16.004 28.8c7.058 0 12.8-5.742 12.8-12.8s-5.742-12.8-12.8-12.8zm0 23.384c-2.06 0-4.08-.552-5.84-1.596l-.418-.248-3.948 1.036 1.054-3.848-.272-.434a10.556 10.556 0 0 1-1.616-5.654c0-5.868 4.772-10.64 10.64-10.64s10.64 4.772 10.64 10.64-4.772 10.64-10.64 10.64zm5.836-7.972c-.32-.16-1.894-.934-2.188-1.04-.294-.108-.508-.16-.722.16-.214.32-.828 1.04-1.014 1.254-.188.214-.374.24-.694.08-.32-.16-1.352-.498-2.576-1.59-.952-.848-1.594-1.896-1.78-2.216-.188-.32-.02-.494.14-.654.144-.144.32-.374.48-.56.16-.188.214-.32.32-.534.108-.214.054-.4-.026-.56-.08-.16-.722-1.736-.99-2.378-.26-.624-.524-.54-.722-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.122 1.096-1.122 2.672s1.148 3.098 1.308 3.312c.16.214 2.26 3.452 5.476 4.84.764.33 1.36.528 1.826.676.768.244 1.466.21 2.018.128.616-.092 1.894-.774 2.162-1.522.268-.748.268-1.388.188-1.522-.08-.134-.294-.214-.614-.374z"/></svg>
+    </a>
   </div>
 
-  <!-- Projects -->
-  <section id="Project">
-    <h2 class="heading">My Projects</h2>
-    <div class="project-container">
-      <div class="project-box">
-        <img src="{% static 'portfolio/images/eimage.png' %}" alt="E-commerce Website Project">
-        <div class="project-layer">
-          <h4>E-commerce Website</h4>
-          <p>I developed a fully functional e-commerce website tailored for a supermarket, designed to provide a seamless online shopping experience.
-            It is built using HTML, CSS (Bootstrap), and JavaScript, with features like responsive design</p>
-          <a href="https://kowsalya2025.github.io/doorstep30-5/homepage.html" class="project-link" target="_blank">View Project</a>
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <p class="project-category" id="modal-category"></p>
+          <h3 class="modal-title" id="modal-title"></h3>
         </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close case study">×</button>
       </div>
-
-      <div class="project-box">
-        <img src="{% static 'portfolio/images/pro2.png' %}" alt="Restaurant Website Project">
-        <div class="project-layer">
-          <h4>Food Ordering Website</h4>
-          <p>I created a responsive online food ordering website designed for restaurants or cloud kitchens. The platform allows add items to a dynamic cart, and place orders with real-time price.
-            The site features a user-friendly interface built with HTML, CSS, and JavaScript. It includes key components like user login/registration.</p>
-          <a href="https://kowsalya2025.github.io/projectkitchen/kitchenfigma/firstpage.html" class="project-link" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <div class="project-box">
-        <img src="{% static 'portfolio/images/pro33.png' %}" alt="Travel Website Project">
-        <div class="project-layer">
-          <h4>Super Market - Billing</h4>
-          <p>The platform features product listings, cart management, dynamic billing with tax and subtotal calculations, and a secure checkout system.
-            It is built using HTML, CSS (Bootstrap), and JavaScript, with features like responsive design, localStorage-based cart persistence, and downloadable invoice generation.</p>
-          <a href="https://kowsalya2025.github.io/billing/invoiceweb/firstpage.html" class="project-link" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <div class="project-box">
-        <img src="{% static 'portfolio/images/pro44.png' %}" alt="Portfolio Website Project">
-        <div class="project-layer">
-          <h4>Portfolio Website</h4>
-          <p>I developed a personal portfolio website to showcase my skills, projects, and achievements as a web developer.
-            Designed with clean and responsive UI using HTML, CSS and JavaScript. It is optimized for all devices and includes smooth navigation, scroll animations, 
-            and a project gallery with live links and GitHub integration.</p>
-          <a href="#" class="project-link" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <div class="project-box">
-        <img src="{% static 'portfolio/images/pro55.png' %}" alt="Event Planner Website Project">
-        <div class="project-layer">
-          <h4>Herbal Products Website</h4>
-          <p>I developed an online herbal product website focused on promoting natural and organic wellness products. The platform allows users to explore a wide range of herbal items such as Ayurvedic oils, teas, powders, and skincare products, complete with images, descriptions, prices, and health benefits.</p>
-          <a href="https://kowsalya2025.github.io/herbalweb30/herbalweb/homepage.html" class="project-link" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <div class="project-box">
-        <img src="{% static 'portfolio/images/pro66.png' %}" alt="Hospital Website Project">
-        <div class="project-layer">
-          <h4>Baby Products Website</h4>
-          <p>I designed and developed a Baby Products e-commerce website focusing on user experience using only HTML and CSS. The layout includes a visually appealing homepage, featured product sections, category filters (Bos,Girls), and a clean grid-style product gallery.</p>
-          <a href="https://babyproject.onrender.com/" class="project-link" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <div class="project-box">
-        <img src="{% static 'portfolio/images/pro77.png' %}" alt="Hospital Website Project">
-        <div class="project-layer">
-          <h4>Wedding Card Website</h4>
-          <p>A service that allows couples to design, customize, and share wedding invitations digitally or order printed copies.</p>
-          <a href="https://kowsalya2025.github.io/wedcardwebsite/home.html" class="project-link" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <div class="project-box">
-        <img src="{% static 'portfolio/images/pro88.png' %}" alt="Hospital Website Project">
-        <div class="project-layer">
-          <h4>Online Cooking Class Website</h4>
-          <p>A platform where users can join live or recorded cooking lessons, learn new recipes, and interact with chefs online.</p>
-          <a href="https://kitchenappflask-5.onrender.com/" class="project-link" target="_blank">View Project</a>
-        </div>
-      </div>
-
-      <div class="project-box">
-        <img src="{% static 'portfolio/images/pro99.png' %}" alt="Hospital Website Project">
-        <div class="project-layer">
-          <h4>Bakery Website</h4>
-          <p>A showcase of cakes, pastries, and baked goods with options for online ordering.</p>
-          <a href="https://cheriicakeweb.onrender.com/" class="project-link" target="_blank">View Project</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <div class="container" id="contact">
-    <div class="form-section">
-      <h1>Contact Me</h1>
-      <p>Get in touch with me through the contact form below for any inquiries or collaboration opportunities.</p>
-
-      <form id="contact-form">
-        {% csrf_token %}
-        <input type="text" name="from_name" placeholder="Your Name" required>
-        <input type="email" name="reply_to" placeholder="Your Email" required>
-        <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
-        <button type="submit" class="conbtn">Send Message</button>
-        <p id="status-message"></p>
-      </form>
-    </div>
-
-    <div class="address-section">
-      <h2>KOWSALYA S</h2>
-      <div class="address">
-        <p><strong>Address:</strong></p>
-        <p>Sirunallikovil Po<br>Paramathi Velur Tk<br>Namakkal Dt</p>
-        <p><strong>Mobile:</strong> +91 9342245971</p>
-        <p><strong>Email:</strong> kowsalyacse1992@gmail.com</p>
+      <p class="about-body" id="modal-summary" style="margin-bottom: 1rem;"></p>
+      <ul class="modal-highlights" id="modal-highlights"></ul>
+      <div class="tag-row" id="modal-stack"></div>
+      <div class="project-footer" style="margin-top: 1.5rem;">
+        <a href="#" target="_blank" rel="noopener noreferrer" id="modal-github" class="btn btn-secondary">View GitHub Profile ↗</a>
+        <button type="button" class="btn btn-primary" id="modal-contact-cta">Inquire About Similar Build</button>
       </div>
     </div>
   </div>
 
-  <!-- WhatsApp Float Button -->
-  <a href="https://wa.me/919342245971" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
-    <i class='bx bxl-whatsapp'></i>
-  </a>
-
-  <!-- Scroll to Top Button -->
-  <button class="scroll-to-top" aria-label="Scroll to top">
-    <i class='bx bx-chevron-up'></i>
-  </button>
-
-
-     <footer>
-        <p>Kowsalya</p>
-        <p>Connect with me:</p>
-        <div class="social">
-            <a href="https://www.linkedin.com/feed/?trk=404_page" target="_blank" aria-label="LinkedIn Profile"><i class='bx bxl-linkedin'></i></a>
-            <a href="https://facebook.com/Kowsi Selva" target="_blank" aria-label="Facebook Profile"><i class='bx bxl-facebook'></i></a>
-            <a href="https://instagram.com/skowsi2021" target="_blank" aria-label="Instagram Profile"><i class='bx bxl-instagram'></i></a>
-            <a href="https://github.com/kowsalya2025" target="_blank" aria-label="GitHub Profile"><i class='bx bxl-github'></i></a>
-        </div>
-        <p class="end">© Kowsalya. All Rights Reserved</p>
-    </footer>
-
-  <!-- JS (unchanged visuals, form now posts to Django) -->
-  <script>
-    // CSRF helper
-    function getCookie(name) {
-      const value = `; ${document.cookie}`;
-      const parts = value.split(`; ${name}=`);
-      if (parts.length === 2) return parts.pop().split(';').shift();
-    }
-
-    // Contact form submission via AJAX to Django
-    document.getElementById("contact-form").addEventListener("submit", async function(e) {
-      e.preventDefault();
-      const statusMsg = document.getElementById("status-message");
-      statusMsg.textContent = "Sending...";
-      statusMsg.style.color = "blue";
-
-      const formData = new FormData(this);
-      try {
-        const res = await fetch("{% url 'contact_submit' %}", {
-          method: "POST",
-          headers: { "X-CSRFToken": getCookie("csrftoken") },
-          body: formData
-        });
-        const data = await res.json();
-        if (res.ok && data.ok) {
-          statusMsg.textContent = "✅ Message sent successfully!";
-          statusMsg.style.color = "lightgreen";
-          this.reset();
-        } else {
-          statusMsg.textContent = "❌ Failed to send message. Please try again.";
-          statusMsg.style.color = "red";
-          console.error("Errors:", data.errors || data);
-        }
-      } catch (err) {
-        statusMsg.textContent = "❌ Failed to send message. Please try again.";
-        statusMsg.style.color = "red";
-        console.error(err);
-      }
-    });
-
-    // Scroll to top button (same behavior)
-    const scrollToTopBtn = document.querySelector('.scroll-to-top');
-    window.addEventListener('scroll', () => {
-      if (window.pageYOffset > 300) {
-        scrollToTopBtn.style.display = "flex";
-      } else {
-        scrollToTopBtn.style.display = "none";
-      }
-    });
-    scrollToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Animate skills on scroll (unchanged)
-    const skills = document.querySelectorAll('.skill');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const progress = entry.target.querySelector('.progress');
-          progress.style.width = progress.style.width;
-        }
-      });
-    }, {threshold: 0.5});
-    skills.forEach(skill => observer.observe(skill));
-  </script>
+  {{ featured_projects|json_script:"featured-projects-data" }}
+  <script src="{% static 'portfolio/js/portfolio.js' %}?v=6"></script>
 </body>
 </html>
